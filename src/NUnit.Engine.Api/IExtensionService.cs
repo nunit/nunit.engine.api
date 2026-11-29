@@ -1,5 +1,6 @@
 ﻿// Copyright (c) Charlie Poole, Rob Prouse and Contributors. MIT License - see LICENSE.txt
 
+using System;
 using System.Collections.Generic;
 using NUnit.Extensibility;
 
@@ -27,6 +28,12 @@ namespace NUnit.Engine
         /// and using the contained '.addins' files to direct the search.
         /// </summary>
         /// <param name="initialDirectory">Path to the initial directory.</param>
+        /// <remarks>
+        /// Obsolete: add the directory to ITestEngine.ExtensionDirectories before the
+        /// engine is initialized. Once the engine has started, this method throws an
+        /// InvalidOperationException. It will be removed in 5.0.
+        /// </remarks>
+        [Obsolete("Add the directory to ITestEngine.ExtensionDirectories before the engine is initialized. This method will be removed in 5.0.")]
         void FindExtensionAssemblies(string initialDirectory);
 
         /// <summary>
@@ -47,15 +54,13 @@ namespace NUnit.Engine
         void EnableExtension(string typeName, bool enabled);
 
         /// <summary>
-        /// If extensions have not yet been installed, examine all candidate assemblies
-        /// and load them. Subsequent calls are ignored.
+        /// Does nothing. The engine installs all extensions when it is initialized,
+        /// including those in ITestEngine.ExtensionDirectories.
         /// </summary>
         /// <remarks>
-        /// We can only install extensions after all candidate assemblies are identified.
-        /// This method may be called by the user after all "Find" calls are complete.
-        /// If the user fails to call it and subsequently tries to examine extensions
-        /// using certain ExtensionManager methods, it is called automatically.
+        /// Obsolete: callers can simply remove the call. It will be removed in 5.0.
         /// </remarks>
+        [Obsolete("Extensions are installed when the engine is initialized. Add extra directories to ITestEngine.ExtensionDirectories beforehand, and remove this call. This method will be removed in 5.0.")]
         void InstallExtensions();
 
         /// <summary>

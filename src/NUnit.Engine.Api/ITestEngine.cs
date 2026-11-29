@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Charlie Poole, Rob Prouse and Contributors. MIT License - see LICENSE.txt
 
 using System;
+using System.Collections.Generic;
 
 namespace NUnit.Engine
 {
@@ -31,6 +32,21 @@ namespace NUnit.Engine
         /// is the value saved in the NUnit settings.
         /// </summary>
         InternalTraceLevel InternalTraceLevel { get; set; }
+
+        /// <summary>
+        /// Gets the list of additional directories in which the engine looks for
+        /// extensions, besides the folders it searches automatically. Add any
+        /// directories before the engine is initialized: when it initializes, it
+        /// adds the directories named in the NUNIT_EXTENSION_DIRECTORIES environment
+        /// variable, finds and installs all extensions, and makes the list read-only.
+        /// Adding to it afterwards throws an InvalidOperationException.
+        /// </summary>
+        /// <remarks>
+        /// Each directory is searched using the '.addins' files it contains.
+        /// Accessing <see cref="Services"/> initializes the engine if needed, so
+        /// add directories before using it.
+        /// </remarks>
+        IList<string> ExtensionDirectories { get; }
 
         /// <summary>
         /// Initialize the engine. This includes initializing mono addins,
