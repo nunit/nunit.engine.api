@@ -138,6 +138,21 @@ namespace NUnit.Common
         public static SettingDefinition<string> SelectedAgentName { get; } = new(nameof(SelectedAgentName), string.Empty);
 
         /// <summary>
+        /// Indicates the type of agent requested by the user. Values are the
+        /// names of <see cref="TestAgentType"/> members: "InProcess",
+        /// "LocalProcess" and "RemoteProcess". If not specified, any type
+        /// of agent may be used, except that tests only run in-process
+        /// when that is requested.
+        /// </summary>
+        public static SettingDefinition<string> RequestedAgentType { get; } = new(nameof(RequestedAgentType), string.Empty);
+
+        /// <summary>
+        /// Indicates the type of agent that was actually used, as the name
+        /// of a <see cref="TestAgentType"/> member.
+        /// </summary>
+        public static SettingDefinition<string> SelectedAgentType { get; } = new(nameof(SelectedAgentType), string.Empty);
+
+        /// <summary>
         /// Bool flag indicating that the test should be run in a 32-bit process
         /// on a 64-bit system. By default, NUNit runs in a 64-bit process on
         /// a 64-bit system. Ignored if set on a 32-bit system.
