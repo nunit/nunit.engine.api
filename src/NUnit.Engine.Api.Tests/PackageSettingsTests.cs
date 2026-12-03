@@ -37,6 +37,16 @@ namespace NUnit.Engine.Api
             Assert.That(lookup, Is.Null);
         }
 
+        [TestCase("RequestedAgentType")]
+        [TestCase("SelectedAgentType")]
+        public static void AgentTypeSettingIsAnEmptyStringByDefault(string name)
+        {
+            var definition = SettingDefinitions.Lookup(name);
+
+            Assert.That(definition, Is.TypeOf<SettingDefinition<string>>());
+            Assert.That(((SettingDefinition<string>)definition).DefaultValue, Is.Empty);
+        }
+
         [Test]
         public void AddKnownSettingUsingSettingDefinition()
         {
