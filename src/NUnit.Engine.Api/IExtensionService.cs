@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using NUnit.Extensibility;
 
 namespace NUnit.Engine
 {
@@ -12,16 +11,16 @@ namespace NUnit.Engine
     public interface IExtensionService
     {
         /// <summary>
-        /// Gets an enumeration of all extension points in the engine.
+        /// Gets information about all extension points in the engine,
+        /// each with the extensions attached to it.
         /// </summary>
-        /// <returns>An enumeration of IExtensionPoints. </returns>
-        IEnumerable<IExtensionPoint> ExtensionPoints { get; }
+        IEnumerable<ExtensionPointInfo> ExtensionPoints { get; }
 
         /// <summary>
-        /// Gets an enumeration of all installed Extensions.
+        /// Gets information about all installed extensions, including any
+        /// that don't match a known extension point.
         /// </summary>
-        /// <returns>An enumeration of IExtensionNodes</returns>
-        IEnumerable<IExtensionNode> Extensions { get; }
+        IEnumerable<ExtensionInfo> Extensions { get; }
 
         /// <summary>
         /// Find candidate extension assemblies starting from a given base directory,
@@ -35,18 +34,6 @@ namespace NUnit.Engine
         /// </remarks>
         [Obsolete("Add the directory to ITestEngine.ExtensionDirectories before the engine is initialized. This method will be removed in 5.0.")]
         void FindExtensionAssemblies(string initialDirectory);
-
-        /// <summary>
-        /// Get an IExtensionPoint based on its unique identifying path.
-        /// </summary>
-        /// <returns>A single IExtensionPoint with the specified path if it exists. Otherwise null.</returns>
-        IExtensionPoint? GetExtensionPoint(string path);
-
-        /// <summary>
-        /// Get an enumeration of IExtensionNodes based on their identifying path.
-        /// </summary>
-        /// <returns>An enumeration of IExtensionNodes.</returns>
-        IEnumerable<IExtensionNode> GetExtensionNodes(string path);
 
         /// <summary>
         /// Enable or disable an extension
@@ -68,11 +55,5 @@ namespace NUnit.Engine
         /// </summary>
         /// <returns>An enumeration of T</returns>
         IEnumerable<T> GetExtensions<T>();
-
-        /// <summary>
-        /// Get all extension nodes of a given Type.
-        /// </summary>
-        /// An enumeration of IExtensionNodes for Type T.
-        IEnumerable<IExtensionNode> GetExtensionNodes<T>();
     }
 }

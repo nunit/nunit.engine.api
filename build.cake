@@ -20,8 +20,7 @@ BuildSettings.Packages.Add(new NuGetPackage(
     checks: new PackageCheck[] {
         HasFile("LICENSE.txt"),
         HasDirectory("lib/net462").WithFile("nunit.engine.api.dll"),
-        HasDirectory("lib/netstandard2.0").WithFile("nunit.engine.api.dll"),
-        HasDependency("NUnit.Extensibility.Api")
+        HasDirectory("lib/netstandard2.0").WithFile("nunit.engine.api.dll")
     },
     symbols: new PackageCheck[] {
         HasDirectory("lib/net462").WithFile("nunit.engine.api.pdb"),
