@@ -30,7 +30,7 @@
   </Folder>
   <Folder Name="/Solution Items/.github/" />
   <Folder Name="/Solution Items/.github/Workflows/">
-    <File Path=".github/workflows/NUnit.Engine.Api.CI.yml" />
+    <File Path=".github/workflows/CI.yml" />
     <File Path=".github/workflows/Release.yml" />
   </Folder>
   <Project Path="src/NUnit.Engine.Api.Tests/NUnit.Engine.Api.Tests.csproj" />
