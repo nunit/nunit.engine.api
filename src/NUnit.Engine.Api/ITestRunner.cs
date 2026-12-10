@@ -8,6 +8,12 @@ namespace NUnit.Engine
     /// <summary>
     /// Interface implemented by all test runners.
     /// </summary>
+    /// <remarks>
+    /// The runner loads the test assemblies for each operation that needs them, and
+    /// unloads them when the operation ends, so that the files are not locked between
+    /// operations. A run keeps its assemblies loaded until it ends. The XML describing
+    /// the loaded tests is kept, so it can be returned again without reloading.
+    /// </remarks>
     public interface ITestRunner : IDisposable
     {
         /// <summary>
@@ -16,38 +22,41 @@ namespace NUnit.Engine
         bool IsTestRunning { get; }
 
         /// <summary>
-        /// Load a TestPackage for possible execution
+        /// Load the TestPackage and return a description of the tests it contains.
         /// </summary>
         /// <returns>An XmlNode representing the loaded package.</returns>
         /// <remarks>
-        /// This method is normally optional, since Explore and Run call
-        /// it automatically when necessary. The method is kept in order
-        /// to make it easier to convert older programs that use it.
+        /// The test assemblies are unloaded again before the method returns. Only the
+        /// result is kept. This method is normally optional, since Explore and Run load
+        /// the tests when necessary. It is kept to make it easier to convert older
+        /// programs that use it.
         /// </remarks>
         XmlNode Load();
 
         /// <summary>
-        /// Unload any loaded TestPackage. If none is loaded,
-        /// the call is ignored.
+        /// Discard the result kept from loading or exploring the TestPackage, so that
+        /// the next call to Explore loads the tests again. If there is none, the call
+        /// is ignored.
         /// </summary>
         void Unload();
 
         /// <summary>
-        /// Reload the current TestPackage
+        /// Load the TestPackage again, replacing the result that was kept. Use it when
+        /// the test assemblies or the package settings have changed.
         /// </summary>
         /// <returns>An XmlNode representing the loaded package.</returns>
         XmlNode Reload();
 
         /// <summary>
         /// Count the test cases that would be run under
-        /// the specified filter.
+        /// the specified filter. The tests are loaded to count them.
         /// </summary>
         /// <param name="filter">A TestFilter</param>
         /// <returns>The count of test cases</returns>
         int CountTestCases(TestFilter filter);
 
         /// <summary>
-        /// Run the tests in the loaded TestPackage and return a test result. The tests
+        /// Run the tests in the TestPackage and return a test result. The tests
         /// are run synchronously and the listener interface is notified as it progresses.
         /// </summary>
         /// <param name="listener">The listener that receives progress reports or null, to avoid transmitting those reports.</param>
@@ -56,7 +65,7 @@ namespace NUnit.Engine
         XmlNode Run(ITestEventListener? listener, TestFilter filter);
 
         /// <summary>
-        /// Start a run of the tests in the loaded TestPackage. The tests are run
+        /// Start a run of the tests in the TestPackage. The tests are run
         /// asynchronously and the listener interface is notified as it progresses.
         /// </summary>
         /// <param name="listener">The listener that receives progress reports or null, to avoid transmitting those reports.</param>
@@ -75,8 +84,12 @@ namespace NUnit.Engine
         void ForcedStop();
 
         /// <summary>
-        /// Explore a loaded TestPackage and return information about the tests found.
+        /// Explore the TestPackage and return information about the tests found.
         /// </summary>
+        /// <remarks>
+        /// If the tests were already loaded or explored, the result that was kept is
+        /// returned without loading them again. Call Reload to pick up changes.
+        /// </remarks>
         /// <param name="filter">The TestFilter to be used in selecting tests to explore.</param>
         /// <returns>An XmlNode representing the tests found.</returns>
         XmlNode Explore(TestFilter filter);
