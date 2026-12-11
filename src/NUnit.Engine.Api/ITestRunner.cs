@@ -9,10 +9,13 @@ namespace NUnit.Engine
     /// Interface implemented by all test runners.
     /// </summary>
     /// <remarks>
-    /// The runner loads the test assemblies for each operation that needs them, and
-    /// unloads them when the operation ends, so that the files are not locked between
-    /// operations. A run keeps its assemblies loaded until it ends. The XML describing
-    /// the loaded tests is kept, so it can be returned again without reloading.
+    /// For each operation that needs the tests, the runner obtains what it needs to
+    /// load them, such as an agent, and disposes of it when the operation ends. A run
+    /// keeps them until the run ends. The XML describing the tests is kept, so it can
+    /// be returned again without loading the tests. Whether the test assemblies are
+    /// unloaded, and their files released, when the runner disposes of what it used
+    /// depends on the agent: an agent that runs in its own process releases them when
+    /// the process ends.
     /// </remarks>
     public interface ITestRunner : IDisposable
     {
@@ -26,10 +29,10 @@ namespace NUnit.Engine
         /// </summary>
         /// <returns>An XmlNode representing the loaded package.</returns>
         /// <remarks>
-        /// The test assemblies are unloaded again before the method returns. Only the
-        /// result is kept. This method is normally optional, since Explore and Run load
-        /// the tests when necessary. It is kept to make it easier to convert older
-        /// programs that use it.
+        /// What was used to load the tests is disposed of before the method returns, and
+        /// only the result is kept. This method is normally optional, since Explore and
+        /// Run load the tests when necessary. It is kept to make it easier to convert
+        /// older programs that use it.
         /// </remarks>
         XmlNode Load();
 

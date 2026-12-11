@@ -160,8 +160,8 @@ namespace NUnit.Common
         public static SettingDefinition<bool> RunAsX86 { get; } = new(nameof(RunAsX86), false);
 
         /// <summary>
-        /// Obsolete, and ignored by the engine. Test runners are always disposed after use,
-        /// so that test assemblies are not held between operations. It will be removed in 5.0.
+        /// Obsolete, and ignored by the engine, which always disposes of its test runners
+        /// when each operation ends. It will be removed in 5.0.
         /// </summary>
         [Obsolete("The engine always disposes its test runners after use, and ignores this setting. It will be removed in 5.0.")]
         public static SettingDefinition<bool> DisposeRunners { get; } = new(nameof(DisposeRunners), false);
